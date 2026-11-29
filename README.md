@@ -1,5 +1,7 @@
 # Firecrawl for DeepSeek Harness
 
+Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one account and one key, and it works in the tools you already use.
+
 This plugin points DeepSeek Harness's built-in `web_search` **and** `web_fetch`
 tools at [Firecrawl](https://firecrawl.dev). It adds no new tools — the model
 keeps asking for a query or a URL exactly as before, and Firecrawl answers.
@@ -20,7 +22,7 @@ Firecrawl retrieves from its own infrastructure. The harness process never
 opens the model-chosen connection — it POSTs a URL to an API and gets markdown
 back. That is a different risk decision from enabling the local provider, which
 is why this plugin enables `web_fetch` where the base bundle does not. You also
-get JS rendering, anti-bot handling, and PDF parsing, none of which the local
+get JavaScript rendering, retries and PDF parsing, none of which the local
 provider does.
 
 Still worth knowing: **Firecrawl can reach any public URL the model asks for.**
@@ -151,7 +153,7 @@ layer, so anything you put there wins.
 ```yaml
 - id: web-fetch-firecrawl
   config:
-    proxy: stealth
+    waitForMs: 2000
     maxAgeMs: 0
 ```
 
@@ -165,7 +167,7 @@ layer, so anything you put there wins.
 | `waitForMs` | `0` | Delay before capture, for slow client-rendered pages. |
 | `mobile` | `false` | Emulate a mobile device. |
 | `blockAds` | `true` | Block ads and cookie banners. |
-| `proxy` | `auto` | `basic`, `auto`, or `stealth` — `stealth` retries anti-bot pages at a higher credit cost. |
+| `proxy` | `auto` | `basic`, `auto`, or `stealth`. `stealth` retries pages that failed to load, at a higher credit cost. |
 | `timeoutMs` | `60000` | Firecrawl-side scrape timeout. |
 | `maxBodyChars` | `100000` | Cap on decoded body characters; the result flags truncation. |
 | `maxUrlLength` | `2048` | Maximum accepted request URL length. |
